@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { languages } from '../src/config.mjs';
+import { languages, menu } from '../src/config.mjs';
 
 const root = join(import.meta.dirname, '..');
 const content = Object.fromEntries(await Promise.all(
@@ -38,6 +38,18 @@ test('the contact form reaches Netlify and thanks people in their language', () 
   }
 });
 
-test('no price is published while it is still being tested', () => {
-  for (const l of languages) assert.doesNotMatch(page(l.path), /\$\d/);
+test('every extra on the price list has a name, a description and its price in every language', () => {
+  for (const l of languages) {
+    const html = page(l.path);
+    const { items } = content[l.code].builder;
+    assert.deepEqual(Object.keys(items), ['base', ...menu.monthly, ...menu.once].map((i) => i.key ?? i));
+    for (const { key, price } of [...menu.monthly, ...menu.once]) {
+      const row = html.match(new RegExp(`<label class="extra">\\s*<input[^>]*value="${key}"[\\s\\S]*?</label>`))?.[0];
+      assert.ok(row?.includes(`$${price}<`), `${l.code} ${key}`);
+    }
+  }
+});
+
+test('no price is typed into the wording, so the list in config is the only place to change one', () => {
+  assert.doesNotMatch(JSON.stringify(content), /\$\d/);
 });

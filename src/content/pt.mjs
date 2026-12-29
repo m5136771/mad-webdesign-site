@@ -8,7 +8,9 @@ export default {
 
   hero: {
     title: 'Veja seu site pronto antes de pagar.',
-    lead: 'Fazemos sites para pequenos negócios no Lower Shore de Maryland. Digite o nome do seu negócio para ver um exemplo rápido e depois peça o de verdade.',
+    lead: 'Sites para pequenos negócios no Lower Shore de Maryland, com preços fixos. Escolha o que você precisa, veja o site tomar forma e nós montamos sua demo de graça.',
+    from: 'A partir de {price} por mês',
+    fromNote: 'Sem custo inicial. Todos os preços estão nesta página.',
     nameLabel: 'Nome do seu negócio',
     tradeLabel: 'O que você faz',
     cta: 'Quero minha demo grátis no WhatsApp',
@@ -21,32 +23,57 @@ export default {
     defaultName: 'Seu Negócio',
     services: 'Serviços',
     button: 'Fale com a gente',
+    nav: ['Início', 'Serviços', 'Fotos', 'Sobre'],
+    book: 'Agendar horário',
+    news: 'Fotos novas deste mês',
     cleaning: { headline: 'Chegue em casa e encontre tudo limpo.', list: ['Limpeza de casas', 'Limpeza de mudança', 'Escritórios'] },
     food: { headline: 'Feito na hora, do jeito que você gosta.', list: ['Almoço e jantar', 'Para viagem', 'Festas e eventos'] },
     yard: { headline: 'Um quintal que dá gosto de usar.', list: ['Corte de grama', 'Canteiros e mulch', 'Limpeza de folhas'] },
-    painting: { headline: 'Cor nova, acabamento limpo.', list: ['Interior', 'Exterior', 'Decks e acabamentos'] },
+    painting: { headline: 'Cor nova, acabamento limpo.', list: ['Interior', 'Exterior', 'Decks e portas'] },
     salon: { headline: 'Saia daqui se sentindo você.', list: ['Corte e escova', 'Coloração', 'Unhas'] },
   },
-  whatsappMessage: 'Oi Michael, quero uma demo grátis de site.',
-  whatsappMessageNamed: 'Oi Michael, quero uma demo grátis de site para {name} ({trade}).',
+  order: {
+    message: 'Oi Michael, quero uma demo grátis de site.',
+    messageNamed: 'Oi Michael, quero uma demo grátis de site para {name} ({trade}).',
+    choices: 'Meu pedido:',
+  },
 
-  included: {
-    title: 'O que todo site inclui',
-    items: [
-      ['Feito primeiro para o celular', 'Seus clientes procuram você pelo celular, então é essa tela que desenhamos primeiro.'],
-      ['Três idiomas', 'O visitante troca entre português, inglês e espanhol com um toque.'],
-      ['Botão do WhatsApp', 'A pessoa manda mensagem direto do site, sem precisar salvar seu número.'],
-      ['Google e Yelp', 'Assumimos seus perfis junto com você e ligamos os dois ao site novo.'],
-      ['Mudanças quando precisar', 'Horário novo, serviço novo, foto nova. Mande uma mensagem e a gente atualiza o site.'],
+  builder: {
+    title: 'Monte seu site',
+    baseTitle: 'Comece pelo site',
+    monthlyTitle: 'Adicione extras mensais',
+    onceTitle: 'Adicione extras de pagamento único',
+    perMonth: '/mês',
+    once: 'uma vez',
+    items: {
+      base: ['Site', 'Tudo o que está abaixo já vem incluído.'],
+      pages: ['Mais páginas', 'Até cinco páginas, como serviços, fotos e sobre você.'],
+      booking: ['Agendamento online', 'O cliente pede dia e horário direto no site.'],
+      google: ['Atualizações no Google', 'Fotos novas e uma postagem no seu perfil do Google todo mês.'],
+      brand: ['Kit da marca', 'Logo, cores e letras para usar em tudo.'],
+      ai: ['Configuração e treino de IA', 'Configuramos ferramentas de IA para o seu negócio e ensinamos você a usar.'],
+    },
+    included: [
+      'Uma página, feita primeiro para o celular',
+      'Português, inglês e espanhol',
+      'Botão do WhatsApp',
+      'Seus perfis no Google e no Yelp assumidos',
+      'Hospedagem, e mudanças quando precisar',
     ],
+    orderTitle: 'Seu pedido',
+    monthlyTotal: 'Por mês',
+    onceTotal: 'Uma vez',
+    today: 'Para pagar hoje',
+    note: 'Você só paga depois de ver a demo e dizer sim.',
+    seeSample: 'Ver meu site',
   },
 
   steps: {
     title: 'Como funciona',
     items: [
-      ['Conte sobre o seu negócio', 'Uma conversa rápida no WhatsApp já basta. Se tiver fotos do seu trabalho, mande também.'],
+      ['Conte sobre o seu negócio', 'Mande seu pedido pelo WhatsApp. Se tiver fotos do seu trabalho, mande também.'],
       ['Nós montamos sua demo', 'Você recebe o link de um site pronto, com seu nome e seus serviços. Abra no celular e mostre para a família.'],
-      ['Você decide', 'Se gostar, o site vai ao ar por uma mensalidade, sem custo inicial. Se não gostar, não deve nada.'],
+      ['Você decide', 'Se gostar, o site vai ao ar pelo preço do seu pedido. Se não gostar, não deve nada.'],
     ],
   },
 
@@ -68,11 +95,11 @@ export default {
   faq: {
     title: 'Perguntas comuns',
     items: [
-      ['Quanto custa?', 'Uma mensalidade, sem custo inicial. Você recebe o preço exato junto com a demo, antes de decidir qualquer coisa.'],
+      ['Quanto custa?', 'O site custa {price} por mês, sem custo inicial. Os extras são opcionais e cada um tem o preço na lista acima. Você não paga nada antes de ver a demo e dizer sim.'],
       ['Já tenho Facebook e Instagram. Preciso de um site?', 'Continue com eles. Funcionam bem para quem já segue você. O site dá a todo o resto um lugar só para encontrar seus serviços, sua região e seu número, mesmo para quem não usa Facebook.'],
       ['Já tenho um site. Vocês podem ajudar?', 'Sim. Montamos a demo de uma versão nova e você compara as duas.'],
       ['O que vocês precisam de mim?', 'O nome do negócio, o que você faz, onde atende e como os clientes falam com você. Fotos do seu trabalho ajudam muito. Só publicamos com a sua permissão.'],
-      ['Vocês fazem mais do que o site?', 'Sim, mais para a frente. Podemos criar um kit da marca com logo e cores, ou configurar ferramentas de IA para o seu negócio e ensinar você a usar.'],
+      ['Vocês fazem mais do que o site?', 'Sim. Inclua o kit da marca ou a configuração e treino de IA no pedido agora, ou peça depois.'],
     ],
   },
 

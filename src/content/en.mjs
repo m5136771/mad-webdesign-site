@@ -8,7 +8,9 @@ export default {
 
   hero: {
     title: 'See your website before you pay for it.',
-    lead: "We build websites for small businesses on Maryland's Lower Shore. Type your business name for a quick sample, then ask us for the real one.",
+    lead: "Websites for small businesses on Maryland's Lower Shore, from a fixed price list. Choose what you need, watch it come together, and we build your demo for free.",
+    from: 'From {price} a month',
+    fromNote: 'No setup cost. Every price is on this page.',
     nameLabel: 'Your business name',
     tradeLabel: 'What you do',
     cta: 'Get my free demo on WhatsApp',
@@ -22,32 +24,57 @@ export default {
     defaultName: 'Your Business',
     services: 'Services',
     button: 'Message us',
+    nav: ['Home', 'Services', 'Gallery', 'About'],
+    book: 'Book a time',
+    news: 'New photos this month',
     cleaning: { headline: 'Come home to a clean house.', list: ['House cleaning', 'Move-out cleaning', 'Offices'] },
     food: { headline: 'Made fresh. Ready when you are.', list: ['Lunch and dinner', 'Takeout', 'Catering'] },
     yard: { headline: 'A yard you want to be in.', list: ['Mowing', 'Mulch and beds', 'Leaf cleanup'] },
     painting: { headline: 'New color. Clean lines.', list: ['Interior', 'Exterior', 'Decks and trim'] },
     salon: { headline: 'Walk out feeling like you.', list: ['Cut and style', 'Color', 'Nails'] },
   },
-  whatsappMessage: "Hi Michael, I'd like a free demo website.",
-  whatsappMessageNamed: "Hi Michael, I'd like a free demo website for {name} ({trade}).",
+  order: {
+    message: "Hi Michael, I'd like a free demo website.",
+    messageNamed: "Hi Michael, I'd like a free demo website for {name} ({trade}).",
+    choices: 'My order:',
+  },
 
-  included: {
-    title: 'What every site comes with',
-    items: [
-      ['Made for phones first', 'Your customers look you up on their phones, so that is the screen we design first.'],
-      ['Three languages', 'Visitors switch between English, Portuguese and Spanish with one tap.'],
-      ['A WhatsApp button', 'People message you straight from the page, without saving your number first.'],
-      ['Google and Yelp', 'We claim your listings with you and link them to your new site.'],
-      ['Changes when you need them', 'New hours, a new service, a new photo. Send a message and we update the site.'],
+  builder: {
+    title: 'Build your site',
+    baseTitle: 'Start with the website',
+    monthlyTitle: 'Add monthly extras',
+    onceTitle: 'Add one-time extras',
+    perMonth: '/mo',
+    once: 'one time',
+    items: {
+      base: ['Website', 'Everything below is included.'],
+      pages: ['More pages', 'Up to five pages, such as services, gallery and about.'],
+      booking: ['Online booking', 'Customers ask for a day and time right on the site.'],
+      google: ['Google updates', 'New photos and a post on your Google listing every month.'],
+      brand: ['Brand kit', 'A logo, colors and lettering to use everywhere.'],
+      ai: ['AI setup and training', 'We set up AI tools for your business and teach you to use them.'],
+    },
+    included: [
+      'One page, designed for phones first',
+      'English, Portuguese and Spanish',
+      'A WhatsApp button',
+      'Your Google and Yelp listings claimed',
+      'Hosting, and changes when you need them',
     ],
+    orderTitle: 'Your order',
+    monthlyTotal: 'Each month',
+    onceTotal: 'One time',
+    today: 'To pay today',
+    note: "You pay only after you've seen your demo and said yes.",
+    seeSample: 'See my site',
   },
 
   steps: {
     title: 'How it works',
     items: [
-      ['Tell us about your business', 'A short chat on WhatsApp is enough. Send photos of your work if you have them.'],
+      ['Tell us about your business', 'Send your order on WhatsApp. Add photos of your work if you have them.'],
       ['We build your demo', 'You get a link to a finished site with your name and services. Open it on your phone and show your family.'],
-      ['You decide', 'If you like it, it goes live for one monthly fee with no setup cost. If you don\'t, you owe nothing.'],
+      ['You decide', 'If you like it, it goes live at the price in your order. If you don\'t, you owe nothing.'],
     ],
   },
 
@@ -69,11 +96,11 @@ export default {
   faq: {
     title: 'Before you ask',
     items: [
-      ['How much does it cost?', 'One monthly fee and no setup cost. You get the exact price with your demo, before you decide anything.'],
+      ['How much does it cost?', 'The website is {price} a month with no setup cost. Extras are optional, and each one has its price in the list above. You pay nothing until you have seen your demo and said yes.'],
       ['I have Facebook and Instagram. Do I need a website?', "Keep them. They work well for people who already follow you. A website gives everyone else one place to find your services, your area and your number, even if they don't use Facebook."],
       ['I already have a website. Can you help?', 'Yes. We build a demo of a new version, and you compare the two.'],
       ['What do you need from me?', 'Your business name, what you do, where you work and how customers reach you. Photos of your work help a lot. We only publish them with your permission.'],
-      ['Can you do more than the website?', 'Yes, later on. We can put together a brand kit with your logo and colors, or set up AI tools for your business and train you to use them.'],
+      ['Can you do more than the website?', 'Yes. Add a brand kit or AI setup and training to your order now, or ask for them later.'],
     ],
   },
 
