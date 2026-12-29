@@ -13,7 +13,7 @@ Plain HTML, CSS and a little JavaScript. There is nothing to install.
 | --- | --- |
 | Business name, phone, WhatsApp, email, past work | `src/config.mjs` |
 | Prices and which extras are offered | `menu` in `src/config.mjs` |
-| Any wording | `src/content/en.mjs`, `pt.mjs`, `es.mjs` (change all three) |
+| Any wording | `src/content/en.mjs`, `pt.mjs`, `es.mjs` (change all three). Trade words go only in the `tech` part |
 | Page structure | `src/template.mjs` |
 | Look | `src/styles.css` |
 | The five sample designs in the phone | `src/art.mjs` and the "Sample phone" part of `src/styles.css` |

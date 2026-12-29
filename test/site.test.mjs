@@ -53,3 +53,22 @@ test('every extra on the price list has a name, a description and its price in e
 test('no price is typed into the wording, so the list in config is the only place to change one', () => {
   assert.doesNotMatch(JSON.stringify(content), /\$\d/);
 });
+
+// Trade words belong in the technical notes (content.tech). The privacy page
+// has to name the services it uses, so it is left out too.
+test('the page itself stays in plain words', () => {
+  const jargon = /\b(html|css|javascript|seo|hosting|hospedagem|alojamiento|dom[aí]ni?o?|domain|dns|https?|cms|cdn|responsive|responsiv[ao]|landing|plugins?|framework|demos?|branding|sitemap|structured data|mobile-first|ux|ui)\b/i;
+  for (const l of languages) {
+    const { tech, privacy, ...plain } = content[l.code];
+    const found = JSON.stringify(plain).match(jargon);
+    assert.equal(found, null, `${l.code}: ${found?.[0]}`);
+  }
+});
+
+test('everything on the price list and every step has a technical note', () => {
+  for (const l of languages) {
+    const { tech, steps } = content[l.code];
+    for (const { key } of [...menu.monthly, ...menu.once]) assert.ok(tech[key], key);
+    assert.equal(tech.steps.length, steps.items.length);
+  }
+});

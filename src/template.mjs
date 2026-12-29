@@ -86,16 +86,22 @@ function phone(lang, t) {
     </div>`;
 }
 
+// A note in technical language that opens with a tap, a click or the keyboard.
+const techNote = (t, subject, inner) =>
+  `<details class="tech"><summary>${esc(t.tech.label)}<span class="unseen">: ${esc(subject)}</span></summary><div>${inner}</div></details>`;
+
 const dollars = (n) => `$${n}`;
 
 function extraRow(t, item, group) {
   const [name, about] = t.builder.items[item.key];
   const unit = group === 'monthly' ? t.builder.perMonth : t.builder.once;
-  return `<label class="extra">
+  // The note sits outside the label, so opening it doesn't tick the box.
+  return `<div class="extra-row"><label class="extra">
           <input type="checkbox" name="extra" value="${item.key}" id="x-${item.key}">
           <span class="extra-text"><strong>${esc(name)}</strong><span>${esc(about)}</span></span>
           <span class="price">${group === 'monthly' ? '+' : ''}${dollars(item.price)}<small>${esc(unit)}</small></span>
-        </label>`;
+        </label>
+        ${techNote(t, name, `<p>${esc(t.tech[item.key])}</p>`)}</div>`;
 }
 
 export function homePage({ lang, t, all }) {
@@ -115,6 +121,7 @@ export function homePage({ lang, t, all }) {
   <form class="wrap builder-grid" data-builder>
     <div class="you">
       <h2>${esc(o.title)}</h2>
+      <p class="intro">${esc(o.intro)}</p>
       <label for="try-name">${esc(t.hero.nameLabel)}</label>
       <input id="try-name" type="text" maxlength="40" autocomplete="organization" enterkeyhint="done">
       <fieldset>
@@ -134,6 +141,7 @@ export function homePage({ lang, t, all }) {
         <p class="base-head"><strong>${esc(o.items.base[0])}</strong> <span class="price">${base}<small>${esc(o.perMonth)}</small></span></p>
         <p>${esc(o.items.base[1])}</p>
         <ul>${o.included.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+        ${techNote(t, o.items.base[0], `<dl>${t.tech.base.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`)}
       </div>
       <fieldset>
         <legend>${esc(o.monthlyTitle)}</legend>
@@ -162,8 +170,8 @@ export function homePage({ lang, t, all }) {
 <section class="steps">
   <div class="wrap">
     <h2>${esc(t.steps.title)}</h2>
-    <ol>${t.steps.items.map(([a, b]) => `
-      <li><h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join('')}
+    <ol>${t.steps.items.map(([a, b], i) => `
+      <li><h3>${esc(a)}</h3><p>${esc(b)}</p>${techNote(t, a, `<p>${esc(t.tech.steps[i])}</p>`)}</li>`).join('')}
     </ol>
   </div>
 </section>
@@ -185,6 +193,7 @@ export function homePage({ lang, t, all }) {
     <div>
       <h2>${esc(t.about.title)}</h2>
       ${t.about.text.map((p) => `<p>${esc(p)}</p>`).join('\n      ')}
+      ${techNote(t, site.name, `<p>${esc(t.tech.about)}</p>`)}
     </div>
   </div>
 </section>
@@ -230,9 +239,23 @@ ${whatsappLink(t, t.whatsappShort, 'float')}
     trades: t.trades,
     samples: Object.fromEntries(languages.map((l) => [l.code, all[l.code].sample])),
   };
+  const business = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: site.name,
+    description: t.description,
+    url: site.url + lang.path,
+    image: `${site.url}/img/share-${lang.code}.png`,
+    telephone: site.phone,
+    email: site.email,
+    address: { '@type': 'PostalAddress', addressLocality: 'Salisbury', addressRegion: 'MD', addressCountry: 'US' },
+    areaServed: "Maryland's Lower Shore",
+    knowsLanguage: languages.map((l) => l.code),
+    priceRange: `From ${base} a month`,
+  };
   return layout({
     lang, t, all, page: 'home', title: t.title, description: t.description, body,
-    scripts: `<script type="application/json" id="sample-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`,
+    scripts: `<script type="application/ld+json">${JSON.stringify(business).replace(/</g, '\\u003c')}</script>\n<script type="application/json" id="sample-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`,
   });
 }
 

@@ -2,9 +2,9 @@
 export const site = {
   name: 'MAD Web Design', // working name
   url: 'https://madwebdesign.dev',
-  phoneDisplay: '(443) 203-8147',
-  phone: '+14432038147',
-  whatsapp: '14432038147', // digits only, country code first
+  phoneDisplay: '(443) 513-6771',
+  phone: '+14435136771',
+  whatsapp: '14435136771', // digits only, country code first
   email: 'michael@madwebdesign.dev',
   analyticsId: 'G-ZS33BH8L48',
 };
