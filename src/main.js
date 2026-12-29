@@ -99,12 +99,14 @@
 
   // On phones a bar follows the price list with the running total. Elsewhere
   // on the page a WhatsApp button floats, except next to other contact options.
+  const bar = document.querySelector('.bar');
+  const float = document.querySelector('.float');
   const inView = new Map();
   const seen = (selector) => inView.get(document.querySelector(selector));
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((e) => inView.set(e.target, e.isIntersecting));
-    document.querySelector('.bar').classList.toggle('show', !!seen('.menu') && !seen('.order .button'));
-    document.querySelector('.float').classList.toggle('show', !seen('.hero') && !seen('.builder') && !seen('.contact'));
+    bar.classList.toggle('show', !!seen('.menu') && !seen('.order .button'));
+    float.classList.toggle('show', !seen('.hero') && !seen('.builder') && !seen('.contact'));
   });
   ['.hero', '.builder', '.menu', '.order .button', '.contact'].forEach((s) => observer.observe(document.querySelector(s)));
 })();
